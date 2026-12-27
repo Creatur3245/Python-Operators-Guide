@@ -21,4 +21,4 @@ This repository provides an explanation of the differences between single and do
 
 ## License
 
-This repository is licensed under the MIT License.
+This repository is licensed under the MIT License. 
