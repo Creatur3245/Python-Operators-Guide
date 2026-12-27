@@ -9,13 +9,15 @@ repos:
     hooks:
       - id: check-yaml
       - id: check-json
-        files: \.(json|ipynb)$
+        files: \\.(json|ipynb)$
       - id: check-toml
       - id: check-ast
         types: [python]
       - id: check-merge-conflict
       - id: check-case-conflict
       - id: check-symlinks
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
       - id: detect-private-key
       - id: end-of-file-fixer
       - id: trailing-whitespace
@@ -23,3 +25,28 @@ repos:
         args: [--fix=lf]
       - id: check-added-large-files
         args: [--maxkb=10240]
+
+  # GitHub Actions workflow syntax, expressions, and security checks.
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+
+  # Shell script static analysis.
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
+    hooks:
+      - id: shellcheck
+        args: [-x]
+
+  # Markdown documentation quality.
+  - repo: https://github.com/markdownlint/markdownlint
+    rev: v0.13.0
+    hooks:
+      - id: markdownlint
+
+  # Dockerfile linting. Requires Docker; image version is pinned.
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.15.1
+    hooks:
+      - id: hadolint-docker
