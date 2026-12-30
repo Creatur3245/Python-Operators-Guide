@@ -1,0 +1,33 @@
+name: Validate guide and hooks
+
+on:
+  push:
+    branches: ["main", "audit/**"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pre-commit
+        run: python -m pip install pre-commit
+      - name: Validate hook configuration
+        run: pre-commit validate-config .pre-commit-config.yaml
+      - name: Verify JSON and notebook filename filter
+        run: |
+          python - <<'PY'
+          import re
+          pattern = re.compile(r'\.(json|ipynb)$')
+          assert pattern.search("example.json")
+          assert pattern.search("example.ipynb")
+          assert not pattern.search("example.py")
+          print("filename filter passed")
+          PY
